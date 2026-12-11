@@ -1,11 +1,11 @@
-{
+﻿{
   "name": "vlota",
   "version": "1.0.0",
   "description": "VLOTA - nowoczesny launcher Minecrafta (MVP interfejsu)",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win nsis",
+    "dist": "electron-builder --win nsis --publish never",
     "dist:portable": "electron-builder --win portable"
   },
   "devDependencies": {
