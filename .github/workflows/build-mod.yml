@@ -1,0 +1,32 @@
+name: Build VLOTA Badge mod
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.12' }
+      - name: Wstaw adres serwera (zmienna repozytorium VLOTA_API)
+        run: |
+          if [ -n "${{ vars.VLOTA_API }}" ]; then
+            sed -i "s#https://TWOJ-SERWER.example.com#${{ vars.VLOTA_API }}#" mod/vlota-badge/src/main/java/pl/vlota/badge/VlotaBadge.java
+          fi
+      - name: Build
+        working-directory: mod/vlota-badge
+        run: gradle build --no-daemon
+      - name: Publikuj jar jako Release "latest" (stały link do pobrania)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          JAR=$(ls mod/vlota-badge/build/libs/*.jar | grep -v -e sources -e dev | head -1)
+          gh release delete latest -y --cleanup-tag || true
+          gh release create latest "$JAR" --title "VLOTA Badge (najnowszy)" --notes "Wrzuć jar do folderu mods (Fabric 1.21.4)."
+      - uses: actions/upload-artifact@v4
+        with: { name: vlota-badge, path: "mod/vlota-badge/build/libs/*.jar" }

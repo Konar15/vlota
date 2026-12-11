@@ -1,0 +1,19 @@
+/* Wydajność przewijania (ładowany jako ostatni).
+   Przyczyna ~30 fps: każda karta i każdy przycisk w treści miał backdrop-filter: blur(), czyli kilkadziesiąt
+   rozmyć przeliczanych co klatkę nad animowanym tłem. Rozmycie zostaje tam, gdzie jest pojedyncze:
+   sidebar, toast, menu "+ Paczka". Tło za kartami i tak jest już rozmyte, więc wygląd prawie się nie zmienia. */
+:where(.content) :is(.glass,.btn,.theme,.tabs){backdrop-filter:none;-webkit-backdrop-filter:none}
+:where(.content) .btn:not(.btn-play){box-shadow:inset 0 1px 1px rgba(255,255,255,.3)}
+:where(.content) .glass{box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 4px 14px rgba(0,0,0,.16)}
+
+/* animacja wejścia nie zostawia warstw kompozytora po zakończeniu (fill-mode both -> backwards) */
+.view>*,.grid>*,.news>*,.stats>*{animation-fill-mode:backwards}
+
+/* karty poza ekranem nie są układane ani malowane */
+.mods-grid>.card{content-visibility:auto;contain-intrinsic-size:auto 190px}
+
+.blob{will-change:transform}
+
+/* w trakcie przewijania: wstrzymaj animacje tła i hovery (klasa .scrolling ustawiana w app.js) */
+body.scrolling .blob,body.scrolling .aurora i,body.scrolling .cw::before,body.scrolling .btn-play,body.scrolling .skel{animation-play-state:paused}
+body.scrolling .content>*{pointer-events:none}

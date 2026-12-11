@@ -1,0 +1,74 @@
+{
+  "name": "vlota",
+  "version": "1.0.0",
+  "description": "VLOTA - nowoczesny launcher Minecrafta (MVP interfejsu)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "resedit": "^3.1.1"
+  },
+  "build": {
+    "appId": "com.vlota.app",
+    "productName": "VLOTA",
+    "copyright": "VLOTA",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "assets/tray.png",
+      "build/icon.png",
+      "main/**/*",
+      "src/**/*",
+      "!build/afterPack.js"
+    ],
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/**"
+    ],
+    "extraResources": [
+      {
+        "from": "assets/mod",
+        "to": "mod"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "VLOTA-Setup-${version}.${ext}",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "VLOTA",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "deleteAppDataOnUninstall": false,
+      "language": "1045"
+    },
+    "afterPack": "build/afterPack.js"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.3.0",
+    "minecraft-launcher-core": "^3.18.2"
+  },
+  "author": "VLOTA"
+}

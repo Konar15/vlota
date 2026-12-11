@@ -1,0 +1,78 @@
+/* Liquid glass: gradientowy połysk, krawędzie świetlne, światło podążające za kursorem */
+.glass,.btn,.toast,.nav-item.active,.theme{
+  background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 45%,rgba(255,255,255,.08));
+  border:1px solid rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(30px) saturate(190%) brightness(1.1);backdrop-filter:blur(30px) saturate(190%) brightness(1.1);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.38),inset 0 -1px 1px rgba(255,255,255,.08),inset 0 0 22px rgba(255,255,255,.04),0 10px 32px rgba(0,0,0,.26)}
+.glass::before,.btn::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+  background:radial-gradient(240px circle at var(--mx,30%) var(--my,0%),rgba(255,255,255,.2),transparent 62%);opacity:0;transition:opacity .35s}
+.glass:hover::before,.btn:hover::before{opacity:1}
+.glass{position:relative}
+.sidebar.glass{margin:0 0 16px 16px;border-radius:26px;padding:14px 12px}
+.card.selected,.theme.on{border-color:var(--accent)}
+.btn-play,.btn-play:hover{background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 10px 36px var(--accent-glow)}
+.btn-play::before{display:none}
+
+/* Logo */
+.logo{display:block;overflow:visible}.logo.mini{width:32px;height:39px}.logo.big{width:112px;height:136px;margin:0 auto 14px}.logo.splash-logo{width:170px;height:207px}
+.logo.anim{animation:logoGlow 1s ease 1.5s both}
+.logo.anim .petal{animation:petalIn .95s cubic-bezier(.34,1.35,.5,1) var(--d) both}
+.logo.anim .sun{transform-box:fill-box;transform-origin:center;animation:sunIn .7s cubic-bezier(.34,1.5,.5,1) .9s both}
+.logo.anim .bar{animation:slash .55s cubic-bezier(.16,.9,.25,1) var(--d) both}
+.logo .flare{opacity:0;transform-box:fill-box;transform-origin:center}
+.logo.anim .flare{animation:flare .9s ease-out 1.55s both}
+@keyframes petalIn{from{opacity:0;transform:rotate(-120deg) scale(.1)}55%{opacity:1}to{opacity:1;transform:none}}
+@keyframes sunIn{from{opacity:0;transform:scale(.05)}60%{opacity:1}to{opacity:1;transform:none}}
+@keyframes slash{from{opacity:0;transform:translateY(-620px)}30%{opacity:1}to{opacity:1;transform:none}}
+@keyframes flare{0%{opacity:0;transform:scale(.2)}25%{opacity:1}100%{opacity:0;transform:scale(3.4)}}
+@keyframes logoGlow{from{filter:drop-shadow(0 0 0 rgba(255,80,50,0))}to{filter:drop-shadow(0 0 26px rgba(255,80,50,.42))}}
+.splash-name{font-size:56px;line-height:1.05;letter-spacing:.09em;display:flex}
+.splash-name span{display:inline-block;color:transparent;background:linear-gradient(180deg,#f3bda8 0%,#e8a88f 22%,#a45a38 55%,#8c4322 66%,#c26a50 85%,#e48a74 100%);-webkit-background-clip:text;background-clip:text;animation:letter .6s var(--ease) calc(1.5s + var(--i)*.07s) both}
+@keyframes letter{from{opacity:0;transform:translateY(22px) scaleY(.85)}}
+.splash-bar{opacity:.8}
+
+/* Motyw: miasto wieczorem (rozmyte) */
+.scene{position:absolute;inset:0;opacity:0;transition:opacity 1s;pointer-events:none}
+body[data-accent=city] .scene.city,body[data-accent=aurora] .scene.aurora{opacity:1}
+body[data-accent=city] .blob,body[data-accent=aurora] .blob{opacity:0}
+.cw{position:absolute;inset:-30px;filter:blur(6px);background:linear-gradient(180deg,#160f33 0%,#43275f 38%,#d6607a 72%,#ff9e5e 100%)}
+.cw::after{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;background:#0a0614;z-index:0;clip-path:polygon(0 100%,0 60%,5% 60%,5% 40%,11% 40%,11% 55%,16% 55%,16% 30%,22% 30%,22% 50%,28% 50%,28% 38%,35% 38%,35% 62%,41% 62%,41% 25%,47% 25%,47% 48%,54% 48%,54% 35%,60% 35%,60% 58%,66% 58%,66% 28%,73% 28%,73% 52%,79% 52%,79% 42%,86% 42%,86% 60%,92% 60%,92% 36%,100% 36%,100% 100%)}
+.cw::before{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;z-index:1;animation:twinkle 6s ease-in-out infinite alternate;
+  background:radial-gradient(circle at 8% 70%,#ffd08a 0 5px,transparent 7px),radial-gradient(circle at 14% 55%,#ff9e5e 0 4px,transparent 6px),radial-gradient(circle at 24% 80%,#ffe3a8 0 5px,transparent 7px),radial-gradient(circle at 31% 62%,#ff7a8a 0 4px,transparent 6px),radial-gradient(circle at 43% 45%,#ffd08a 0 5px,transparent 7px),radial-gradient(circle at 52% 75%,#9fd0ff 0 4px,transparent 6px),radial-gradient(circle at 63% 60%,#ffe3a8 0 5px,transparent 7px),radial-gradient(circle at 70% 40%,#ff9e5e 0 4px,transparent 6px),radial-gradient(circle at 82% 70%,#ffd08a 0 5px,transparent 7px),radial-gradient(circle at 91% 52%,#ff7a8a 0 4px,transparent 6px)}
+@keyframes twinkle{to{opacity:.55}}
+
+/* Motyw: zorza polarna */
+.aurora{background:radial-gradient(ellipse at 50% 120%,#0d2a3a,#050b17 65%)}
+.aurora i{position:absolute;left:-10%;width:120%;height:34%;filter:blur(46px);opacity:.55;background:linear-gradient(90deg,transparent,#4ff0b0 30%,#7a6bff 65%,transparent);animation:sway 14s ease-in-out infinite alternate}
+.aurora i:nth-child(1){top:8%;transform:skewY(-6deg)}
+.aurora i:nth-child(2){top:24%;opacity:.4;background:linear-gradient(90deg,transparent,#7a6bff 25%,#4ff0b0 70%,transparent);animation-duration:19s;animation-delay:-5s}
+.aurora i:nth-child(3){top:2%;height:22%;opacity:.3;background:linear-gradient(90deg,transparent,#2dd4bf,transparent);animation-duration:23s}
+@keyframes sway{to{transform:translateX(7%) skewY(5deg) scaleY(1.25)}}
+
+@property --accent{syntax:'<color>';inherits:true;initial-value:#ff4a3d}
+@property --accent2{syntax:'<color>';inherits:true;initial-value:#ff8a4c}
+@property --accent-glow{syntax:'<color>';inherits:true;initial-value:rgba(255,90,60,.38)}
+@property --bg{syntax:'<color>';inherits:true;initial-value:#141414}
+body{transition:--accent .7s var(--ease),--accent2 .7s var(--ease),--accent-glow .7s var(--ease),--bg .9s ease}
+.view{animation:none}
+.view>*,.grid>*,.news>*,.stats>*{animation:rise .65s var(--ease) both}
+.view.out{animation:viewOut .18s ease forwards}
+.view.out>*{animation:none}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985)}}
+@keyframes viewOut{to{opacity:0;transform:translateY(-8px) scale(.99)}}
+.pulse{animation:selPulse .65s ease-out}
+@keyframes selPulse{0%{box-shadow:0 0 0 0 var(--accent-glow)}100%{box-shadow:0 0 0 16px transparent}}
+.nav-item:active,.card:active,.theme:active{transform:scale(.97)}
+.nav-item.active::before{display:none}
+.nav-ind{position:absolute;left:5px;top:0;width:3px;border-radius:3px;background:var(--accent);box-shadow:0 0 14px var(--accent);transition:transform .5s var(--ease),height .5s var(--ease);pointer-events:none}
+.btn-play{animation:breathe 3.4s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 12px 52px var(--accent-glow)}}
+.view>:nth-child(2),.grid>:nth-child(1),.news>:nth-child(1),.stats>:nth-child(1){animation-delay:0.05s}
+.view>:nth-child(3),.grid>:nth-child(2),.news>:nth-child(2),.stats>:nth-child(2){animation-delay:0.10s}
+.view>:nth-child(4),.grid>:nth-child(3),.news>:nth-child(3),.stats>:nth-child(3){animation-delay:0.15s}
+.view>:nth-child(5),.grid>:nth-child(4),.news>:nth-child(4),.stats>:nth-child(4){animation-delay:0.20s}
+.view>:nth-child(6),.grid>:nth-child(5),.news>:nth-child(5),.stats>:nth-child(5){animation-delay:0.25s}
+.view>:nth-child(7),.grid>:nth-child(6),.news>:nth-child(6),.stats>:nth-child(6){animation-delay:0.30s}
+.view>:nth-child(8),.grid>:nth-child(7),.news>:nth-child(7),.stats>:nth-child(7){animation-delay:0.35s}
+
+.popover.glass{position:fixed;z-index:60}

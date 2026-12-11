@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1, "id": "vlota-badge", "version": "${version}", "name": "VLOTA Badge",
+  "description": "Pomarańczowo-czerwone V przy nickach graczy, którzy używają launchera VLOTA.",
+  "environment": "client",
+  "entrypoints": { "client": ["pl.vlota.badge.VlotaBadge"] },
+  "mixins": ["vlota-badge.mixins.json"],
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "1.21.4", "java": ">=21" }
+}
